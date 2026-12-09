@@ -10,7 +10,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="locked">
+
+<div class="lock-screen" id="lockScreen">
+  <form class="lock-panel" id="lockForm">
+    <svg viewBox="0 0 24 24" class="lock-icon"><path class="rib" d="M12 21V9"/><path d="M12 9C12 9 4 9 4 3C10 3 12 9 12 9Z"/><path d="M12 13C12 13 20 13 20 7C14 7 12 13 12 13Z"/></svg>
+    <h1>Demandas</h1>
+    <p class="lead">Acesso restrito. Entre com usuário e senha.</p>
+    <label class="field">
+      <span>Usuário</span>
+      <input type="text" id="lUser" autocomplete="username" required>
+    </label>
+    <label class="field">
+      <span>Senha</span>
+      <input type="password" id="lPass" autocomplete="current-password" required>
+    </label>
+    <p class="lock-error" id="lockError">Usuário ou senha incorretos.</p>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+  </form>
+</div>
 
 <header class="nav">
   <a href="#" class="brand">

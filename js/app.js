@@ -1,5 +1,35 @@
 const STORAGE_KEY = "kanban-demandas-lucas";
+const AUTH_KEY = "kanban-demandas-auth";
+const CRED_HASH = "a3f3d401c5a694b849b79f90bac764ae70e04669f05d08a1a01e29dcd0beb514";
 const STATUSES = ["backlog", "andamento", "revisao", "concluido"];
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+(function setupLock() {
+  const lockForm = document.getElementById("lockForm");
+  const lockError = document.getElementById("lockError");
+
+  if (localStorage.getItem(AUTH_KEY) === "1") {
+    document.body.classList.remove("locked");
+  }
+
+  lockForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const user = document.getElementById("lUser").value.trim();
+    const pass = document.getElementById("lPass").value;
+    const hash = await sha256(`${user}:${pass}`);
+    if (hash === CRED_HASH) {
+      localStorage.setItem(AUTH_KEY, "1");
+      document.body.classList.remove("locked");
+      lockError.classList.remove("show");
+    } else {
+      lockError.classList.add("show");
+    }
+  });
+})();
 
 function loadCards() {
   try {

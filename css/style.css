@@ -145,6 +145,26 @@ button { font: inherit; cursor: pointer; }
 
 .footer { text-align: center; padding: 1.5rem 16px 2.5rem; color: var(--ink-soft); font-size: 0.85rem; }
 
+/* Lock screen */
+body.locked .nav, body.locked .board-wrap, body.locked .footer { display: none; }
+.lock-screen {
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center;
+  background: var(--forest); padding: 1rem;
+}
+.lock-panel {
+  width: min(24rem, 100%); background: var(--paper); color: var(--ink);
+  border-radius: var(--radius); border: 1px solid var(--line); padding: 2rem 1.8rem;
+  display: flex; flex-direction: column; gap: 0.9rem; text-align: center;
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.6);
+}
+.lock-icon { width: 40px; margin: 0 auto; fill: var(--moss); }
+.lock-panel h1 { font-size: 1.6rem; }
+.lock-panel .lead { margin: 0 0 0.4rem; text-align: center; max-width: none; }
+.lock-panel .field { text-align: left; }
+.lock-error { display: none; color: var(--danger); font-size: 0.85rem; font-weight: 600; }
+.lock-error.show { display: block; }
+.lock-panel .btn { justify-content: center; margin-top: 0.3rem; }
+
 /* Modal */
 .modal { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 1rem; }
 .modal.open { display: grid; }
