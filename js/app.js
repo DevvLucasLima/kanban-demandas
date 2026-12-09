@@ -339,6 +339,15 @@ function renderSuggestion(s) {
   return el;
 }
 
+// Botão "Gerar com IA": abre uma issue pré-formatada no GitHub
+const aiBtn = document.getElementById("aiBtn");
+const issueTitle = encodeURIComponent("[demanda] ");
+const issueBody = encodeURIComponent(
+  "Título curto da demanda (escreva acima, no campo Title).\n\n" +
+  "Cole aqui embaixo o texto ou print da conversa/demanda (pode arrastar ou colar a imagem direto nesta caixa):\n\n"
+);
+aiBtn.href = `https://github.com/DevvLucasLima/kanban-demandas/issues/new?title=${issueTitle}&body=${issueBody}`;
+
 setupDropZones();
 render();
 loadSuggestions();
