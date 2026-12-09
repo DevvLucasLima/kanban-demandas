@@ -145,8 +145,8 @@ button { font: inherit; cursor: pointer; }
 .suggestions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
 .suggestion {
   position: relative; padding: 1.1rem 1.2rem; border-radius: 16px;
-  background: var(--card); border: 1.5px dashed var(--amber); backdrop-filter: blur(6px);
-  animation: card-plant 0.55s var(--ease) backwards;
+  background: var(--card); border: 1.5px dashed var(--amber);
+  animation: card-plant 0.35s var(--ease) backwards;
 }
 .suggestion .sg-tag {
   display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.68rem; font-weight: 800;
@@ -203,9 +203,9 @@ button { font: inherit; cursor: pointer; }
 /* Card */
 .card {
   position: relative; padding: 0.9rem 1rem 0.8rem; border-radius: 14px;
-  background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(6px);
-  cursor: grab; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
-  animation: card-plant 0.55s var(--ease) backwards;
+  background: var(--card); border: 1px solid var(--line);
+  cursor: grab; transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s;
+  animation: card-plant 0.35s var(--ease) backwards;
 }
 @keyframes card-plant {
   0% { opacity: 0; transform: translateY(16px) rotate(-3deg) scale(0.96); }
@@ -270,8 +270,8 @@ body:not(.locked) .lock-screen { display: none; }
 .modal { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 1rem; }
 .modal.open { display: grid; }
 .modal-backdrop {
-  position: absolute; inset: 0; background: rgba(6, 16, 11, 0.55); backdrop-filter: blur(4px);
-  opacity: 0; animation: fade-in 0.3s var(--ease) forwards;
+  position: absolute; inset: 0; background: rgba(6, 16, 11, 0.65);
+  opacity: 0; animation: fade-in 0.2s var(--ease) forwards;
 }
 @keyframes fade-in { to { opacity: 1; } }
 .modal-panel {
@@ -295,7 +295,14 @@ body:not(.locked) .lock-screen { display: none; }
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .field textarea { min-height: 10rem; max-height: 50vh; line-height: 1.55; }
+.field textarea.expanded { min-height: 65vh; max-height: 65vh; }
 .modal-panel { max-height: 92vh; }
+.field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.expand-btn {
+  background: none; border: none; color: var(--moss); font-weight: 700; font-size: 0.72rem;
+  letter-spacing: 0.04em; text-transform: none; cursor: pointer; padding: 0.1rem 0.3rem;
+}
+.expand-btn:hover { text-decoration: underline; }
 .field input:focus, .field textarea:focus, .field select:focus {
   outline: none; border-color: var(--moss); box-shadow: 0 0 0 4px rgba(63, 122, 79, 0.16);
 }

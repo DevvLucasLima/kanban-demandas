@@ -156,12 +156,21 @@ function openModal(card) {
   document.getElementById("fStatus").value = card ? card.status : "backlog";
   modalTitle.textContent = card ? "Editar demanda" : "Nova demanda";
   deleteBtn.style.display = card ? "inline-flex" : "none";
+  document.getElementById("fDesc").classList.remove("expanded");
+  document.getElementById("expandDescBtn").textContent = "⤢ Expandir";
   modal.classList.add("open");
 }
 
 function closeModal() {
   modal.classList.remove("open");
 }
+
+document.getElementById("expandDescBtn").addEventListener("click", () => {
+  const desc = document.getElementById("fDesc");
+  const btn = document.getElementById("expandDescBtn");
+  desc.classList.toggle("expanded");
+  btn.textContent = desc.classList.contains("expanded") ? "⤡ Recolher" : "⤢ Expandir";
+});
 
 document.getElementById("addBtn").addEventListener("click", () => openModal(null));
 document.getElementById("cancelBtn").addEventListener("click", closeModal);
