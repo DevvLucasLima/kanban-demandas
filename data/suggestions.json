@@ -8,5 +8,15 @@
     "status": "backlog",
     "reasoning": "Transformei o texto longo da issue em um card objetivo: o que configurar, as duas opções de envio e os pontos a validar. Dei destaque à dúvida do Lucas de que host e remetente podem ser só exemplos, e ao erro do APP_URL. Omiti endereços internos e domínios específicos porque o repositório é público.",
     "createdAt": 1796824372478
+  },
+  {
+    "id": "s-issue-2",
+    "title": "Rework de logins e permissões no Smartprod",
+    "desc": "Reformular o modelo de logins e permissões do Smartprod para que a Débora ou os líderes de setor consigam atribuir máquinas e permissões por usuário, sem depender de intervenção da TI.\n\nPontos a definir:\n- Quais perfis podem atribuir permissões (Débora e líderes de setor) e o escopo de cada um.\n- Tela/fluxo para vincular máquinas e permissões a cada usuário.\n- Registro de alterações (quem atribuiu o quê e quando).\n- Migração dos logins e permissões já existentes.",
+    "project": "Smartprod",
+    "priority": "media",
+    "status": "backlog",
+    "reasoning": "A issue tinha só uma frase; expandi em um card com o objetivo (delegar a atribuição de máquinas e permissões) e pontos básicos a definir, sem inventar requisitos além do necessário. Prioridade média por não haver indicação de urgência.",
+    "createdAt": 1796826233010
   }
 ]
