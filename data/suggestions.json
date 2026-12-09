@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "s-issue-1",
+    "title": "Configurar envio de e-mail (SMTP) na Central de Compras",
+    "desc": "Configurar o SMTP da Central de Compras para que ela envie e-mails automáticos (pedido da Dani). Campos a definir: SMTP_HOST, SMTP_PORT, SMTP_SECURITY, SMTP_USER/SMTP_PASSWORD, SMTP_FROM, EMAIL_EQUIPE_COMPRAS e APP_URL.\n\nOpção recomendada: Direct Send do Microsoft 365 (porta 25, STARTTLS, sem usuário/senha, entrega só para endereços do domínio da empresa). Alternativa: conta com usuário e senha via SMTP autenticado do Microsoft 365 (porta 587, STARTTLS), com a senha digitada apenas pela Engenharia, nunca por chat ou print.\n\nPontos de atenção:\n- Validar com a Engenharia se o host do Direct Send e o remetente sugeridos são reais: podem ser apenas exemplos genéricos e não valores confirmados.\n- APP_URL aceita apenas um endereço (o da Central, sem barra no final); o valor do print tinha dois endereços e um deles era de outro sistema, o que quebra os links dos e-mails.\n- Conferir se o Microsoft 365 não bloqueia o Direct Send e se é preciso incluir o IP público do servidor no SPF do domínio para evitar spam.\n- Definir com a equipe a caixa de e-mail de Compras (EMAIL_EQUIPE_COMPRAS).",
+    "project": "Central de Compras",
+    "priority": "media",
+    "status": "backlog",
+    "reasoning": "Transformei o texto longo da issue em um card objetivo: o que configurar, as duas opções de envio e os pontos a validar. Dei destaque à dúvida do Lucas de que host e remetente podem ser só exemplos, e ao erro do APP_URL. Omiti endereços internos e domínios específicos porque o repositório é público.",
+    "createdAt": 1796824372478
+  }
+]
