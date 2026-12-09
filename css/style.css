@@ -275,24 +275,41 @@ body:not(.locked) .lock-screen { display: none; }
 }
 @keyframes fade-in { to { opacity: 1; } }
 .modal-panel {
-  position: relative; width: min(32rem, 100%); background: var(--paper); color: var(--ink);
-  border-radius: var(--radius); border: 1px solid var(--line); padding: 1.6rem;
-  display: flex; flex-direction: column; gap: 1rem; box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.5);
+  position: relative; width: min(34rem, 100%); background: var(--paper); color: var(--ink);
+  border-radius: calc(var(--radius) + 4px); border: 1px solid var(--line); padding: 1.9rem 2rem 1.7rem;
+  display: flex; flex-direction: column; gap: 1.2rem; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.55);
   max-height: 90vh; overflow-y: auto;
   animation: modal-in 0.4s var(--ease) backwards;
 }
-@keyframes modal-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
-.modal-panel h3 { font-size: 1.4rem; }
-.field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
-.field input, .field textarea, .field select {
-  font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--card);
-  border: 1.5px solid var(--line); border-radius: 10px; padding: 0.6rem 0.8rem; resize: vertical;
+.modal-panel::before {
+  content: ""; position: absolute; left: 2rem; right: 2rem; top: 0; height: 3px; border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--moss), var(--amber));
 }
-.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--moss); }
-.field-row { display: flex; gap: 0.8rem; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+.modal-panel h3 { font-size: 1.5rem; margin-top: 0.2rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.field input, .field textarea, .field select {
+  font-family: "DM Sans", sans-serif; font-size: 0.95rem; font-weight: 500; text-transform: none; letter-spacing: normal;
+  color: var(--ink); background: var(--card);
+  border: 1.5px solid var(--line); border-radius: 12px; padding: 0.65rem 0.85rem; resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { min-height: 4.5rem; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none; border-color: var(--moss); box-shadow: 0 0 0 4px rgba(63, 122, 79, 0.16);
+}
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d6558' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 16px;
+  padding-right: 2.2rem; cursor: pointer;
+}
+.field-row { display: flex; gap: 0.9rem; }
 .field-row .field { flex: 1; }
-.modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 0.3rem; }
+.modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .modal-actions-right { display: flex; gap: 0.6rem; }
+#deleteBtn { background: transparent; border: none; color: var(--danger); font-weight: 700; padding: 0.65rem 0.4rem; }
+#deleteBtn:hover { text-decoration: underline; transform: none; }
 
 @media (max-width: 900px) {
   .board { grid-template-columns: repeat(2, 1fr); }
