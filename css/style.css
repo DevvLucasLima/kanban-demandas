@@ -147,6 +147,7 @@ button { font: inherit; cursor: pointer; }
 
 /* Lock screen */
 body.locked .nav, body.locked .board-wrap, body.locked .footer { display: none; }
+body:not(.locked) .lock-screen { display: none; }
 .lock-screen {
   position: fixed; inset: 0; z-index: 300; display: grid; place-items: center;
   background: var(--forest); padding: 1rem;
