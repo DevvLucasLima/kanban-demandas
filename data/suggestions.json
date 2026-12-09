@@ -1,0 +1,12 @@
+[
+  {
+    "id": "s-exemplo-1",
+    "title": "Exemplo: card sugerido pelo agente",
+    "desc": "Esta é uma sugestão de exemplo para você ver como o fluxo funciona. Quando você colar um título e um print/texto no chat, eu gero um card assim, com uma descrição completa, e você aprova ou pede ajuste direto aqui no quadro.",
+    "project": "Demonstração",
+    "priority": "baixa",
+    "status": "backlog",
+    "reasoning": "Card de demonstração criado para mostrar o layout e os botões de Aprovar / Pedir ajuste antes de usar com dados reais.",
+    "createdAt": 1796821868000
+  }
+]

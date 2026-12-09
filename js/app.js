@@ -230,5 +230,115 @@ const revealObserver = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
+// Sugestões do agente (geradas via chat com o Claude, aprovadas aqui)
+const HANDLED_KEY = "kanban-demandas-handled-suggestions";
+
+function getHandled() {
+  try {
+    return JSON.parse(localStorage.getItem(HANDLED_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function markHandled(id) {
+  const handled = getHandled();
+  handled[id] = true;
+  localStorage.setItem(HANDLED_KEY, JSON.stringify(handled));
+}
+
+async function loadSuggestions() {
+  const wrap = document.getElementById("suggestionsWrap");
+  const list = document.getElementById("suggestionsList");
+  try {
+    const res = await fetch(`data/suggestions.json?t=${Date.now()}`, { cache: "no-store" });
+    const all = await res.json();
+    const handled = getHandled();
+    const pending = all.filter((s) => !handled[s.id]);
+
+    if (pending.length === 0) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    list.innerHTML = "";
+    pending.forEach((s) => list.appendChild(renderSuggestion(s)));
+  } catch {
+    wrap.hidden = true;
+  }
+}
+
+function renderSuggestion(s) {
+  const el = document.createElement("article");
+  el.className = "suggestion";
+  el.innerHTML = `
+    <span class="sg-tag">🤖 Sugestão do agente</span>
+    <h3></h3>
+    <p class="sg-desc"></p>
+    <div class="sg-reasoning"></div>
+    <div class="card-meta"></div>
+    <div class="suggestion-actions">
+      <button type="button" class="btn btn-primary sg-approve">Aprovar</button>
+      <button type="button" class="btn btn-ghost sg-reject">Pedir ajuste</button>
+    </div>
+    <div class="sg-adjust">
+      <textarea rows="2" placeholder="O que está errado ou faltando?"></textarea>
+      <button type="button" class="btn btn-ghost sg-copy">Copiar feedback pro chat</button>
+      <p class="hint">Cole esse texto aqui no chat com o Claude pra ele regenerar a sugestão.</p>
+    </div>
+  `;
+  el.querySelector("h3").textContent = s.title;
+  el.querySelector(".sg-desc").textContent = s.desc || "";
+  el.querySelector(".sg-reasoning").textContent = `Por que: ${s.reasoning || "sem raciocínio informado"}`;
+
+  const meta = el.querySelector(".card-meta");
+  if (s.project) {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = s.project;
+    meta.appendChild(chip);
+  }
+  const prioChip = document.createElement("span");
+  prioChip.className = `chip prio-${s.priority}`;
+  prioChip.textContent = s.priority;
+  meta.appendChild(prioChip);
+
+  el.querySelector(".sg-approve").addEventListener("click", () => {
+    cards.push({
+      id: uid(),
+      createdAt: Date.now(),
+      title: s.title,
+      desc: s.desc || "",
+      project: s.project || "",
+      priority: s.priority || "media",
+      status: s.status || "backlog",
+    });
+    saveCards(cards);
+    markHandled(s.id);
+    render();
+    el.remove();
+    if (!document.querySelector(".suggestion")) document.getElementById("suggestionsWrap").hidden = true;
+  });
+
+  el.querySelector(".sg-reject").addEventListener("click", () => {
+    el.querySelector(".sg-adjust").classList.toggle("open");
+  });
+
+  el.querySelector(".sg-copy").addEventListener("click", async () => {
+    const feedback = el.querySelector("textarea").value.trim();
+    const text = `Ajusta a sugestão "${s.title}" (id: ${s.id}): ${feedback}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      el.querySelector(".sg-copy").textContent = "Copiado!";
+      setTimeout(() => (el.querySelector(".sg-copy").textContent = "Copiar feedback pro chat"), 1500);
+    } catch {
+      prompt("Copie o texto abaixo e cole no chat:", text);
+    }
+  });
+
+  return el;
+}
+
 setupDropZones();
 render();
+loadSuggestions();

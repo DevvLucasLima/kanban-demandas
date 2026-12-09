@@ -128,6 +128,38 @@ button { font: inherit; cursor: pointer; }
 .board-head { margin-bottom: 2rem; max-width: 50rem; }
 .board-head h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0.3rem 0 0.5rem; letter-spacing: -0.02em; }
 
+/* Sugestões do agente */
+.suggestions-wrap { margin-bottom: 2.2rem; }
+.suggestions-head { margin-bottom: 1rem; }
+.suggestions-head h2 { font-size: 1.5rem; margin-top: 0.2rem; }
+.suggestions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.suggestion {
+  position: relative; padding: 1.1rem 1.2rem; border-radius: 16px;
+  background: var(--card); border: 1.5px dashed var(--amber); backdrop-filter: blur(6px);
+  animation: card-plant 0.55s var(--ease) backwards;
+}
+.suggestion .sg-tag {
+  display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #2b1a0c; background: var(--amber);
+  border-radius: 999px; padding: 0.2rem 0.65rem; margin-bottom: 0.6rem;
+}
+.suggestion h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+.suggestion p.sg-desc { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 0.7rem; }
+.sg-reasoning {
+  font-size: 0.82rem; font-style: italic; color: var(--ink-soft); background: rgba(233, 162, 59, 0.1);
+  border-left: 3px solid var(--amber); border-radius: 0 8px 8px 0; padding: 0.5rem 0.7rem; margin-bottom: 0.8rem;
+}
+.suggestion .card-meta { margin-bottom: 0.8rem; }
+.suggestion-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.suggestion-actions .btn { padding: 0.45rem 0.95rem; font-size: 0.85rem; }
+.sg-adjust { display: none; margin-top: 0.8rem; gap: 0.5rem; flex-direction: column; }
+.sg-adjust.open { display: flex; }
+.sg-adjust textarea {
+  font: inherit; font-size: 0.85rem; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem; resize: vertical;
+}
+.sg-adjust .hint { font-size: 0.76rem; color: var(--ink-soft); }
+
 .board {
   display: grid; grid-template-columns: repeat(4, minmax(260px, 1fr));
   gap: 1.2rem; align-items: start;
