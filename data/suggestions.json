@@ -18,5 +18,15 @@
     "status": "backlog",
     "reasoning": "A issue tinha só uma frase; expandi em um card com o objetivo (delegar a atribuição de máquinas e permissões) e pontos básicos a definir, sem inventar requisitos além do necessário. Prioridade média por não haver indicação de urgência.",
     "createdAt": 1796826233010
+  },
+  {
+    "id": "s-issue-3",
+    "title": "Investigar uso da réplica vs API no KPI Alexandre",
+    "desc": "Mapear os pontos em que o KPI Alexandre consulta a réplica do banco em vez da API.\n\nEtapas:\n- Levantar todos os pontos que usam a réplica e o que seria necessário para migrá-los para a API.\n- Medir o tempo de resposta atual com a réplica.\n- Estimar quanto o tempo cairia usando a API.\n- Consolidar em um estudo e apresentar uma proposta de solução.",
+    "project": "KPI Alexandre",
+    "priority": "media",
+    "status": "backlog",
+    "reasoning": "A issue pedia investigação, comparação de desempenho e apresentação de solução; estruturei o card em etapas na ordem pedida. Prioridade média por não haver urgência explícita.",
+    "createdAt": 1796826499395
   }
 ]
