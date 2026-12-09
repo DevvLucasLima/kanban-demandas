@@ -54,7 +54,13 @@ function render() {
     const list = document.getElementById(`list-${status}`);
     const countEl = document.getElementById(`count-${status}`);
     const items = cards.filter((c) => c.status === status);
-    countEl.textContent = items.length;
+
+    if (countEl.textContent !== String(items.length)) {
+      countEl.textContent = items.length;
+      countEl.classList.remove("bump");
+      void countEl.offsetWidth;
+      countEl.classList.add("bump");
+    }
     list.innerHTML = "";
 
     if (items.length === 0) {
@@ -203,8 +209,26 @@ const savedTheme = localStorage.getItem("kanban-theme") ||
   (window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
 applyTheme(savedTheme);
 themeToggle.addEventListener("click", () => {
-  applyTheme(document.documentElement.dataset.theme === "night" ? "day" : "night");
+  themeToggle.classList.add("flip");
+  setTimeout(() => {
+    applyTheme(document.documentElement.dataset.theme === "night" ? "day" : "night");
+    themeToggle.classList.remove("flip");
+  }, 180);
 });
+
+// Reveal ao entrar na tela
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
 setupDropZones();
 render();

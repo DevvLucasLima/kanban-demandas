@@ -30,6 +30,11 @@
   </form>
 </div>
 
+<svg class="mountains" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+  <path class="m-back" d="M0,160 C150,90 300,140 420,100 C540,60 620,130 760,90 C880,56 980,120 1200,80 L1200,220 L0,220 Z"/>
+  <path class="m-front" d="M0,200 C180,140 320,190 460,150 C600,110 700,180 860,140 C980,110 1080,170 1200,150 L1200,220 L0,220 Z"/>
+</svg>
+
 <header class="nav">
   <a href="#" class="brand">
     <svg viewBox="0 0 24 24"><path class="rib" d="M12 21V9"/><path d="M12 9C12 9 4 9 4 3C10 3 12 9 12 9Z"/><path d="M12 13C12 13 20 13 20 7C14 7 12 13 12 13Z"/></svg>
@@ -52,19 +57,19 @@
   </div>
 
   <div class="board" id="board">
-    <section class="col" data-status="backlog">
+    <section class="col reveal" data-status="backlog">
       <header class="col-head"><h2>Backlog</h2><span class="count" id="count-backlog">0</span></header>
       <div class="col-body" data-status="backlog" id="list-backlog"></div>
     </section>
-    <section class="col" data-status="andamento">
+    <section class="col reveal" data-status="andamento">
       <header class="col-head"><h2>Em andamento</h2><span class="count" id="count-andamento">0</span></header>
       <div class="col-body" data-status="andamento" id="list-andamento"></div>
     </section>
-    <section class="col" data-status="revisao">
+    <section class="col reveal" data-status="revisao">
       <header class="col-head"><h2>Em revisão</h2><span class="count" id="count-revisao">0</span></header>
       <div class="col-body" data-status="revisao" id="list-revisao"></div>
     </section>
-    <section class="col" data-status="concluido">
+    <section class="col reveal" data-status="concluido">
       <header class="col-head"><h2>Concluído</h2><span class="count" id="count-concluido">0</span></header>
       <div class="col-body" data-status="concluido" id="list-concluido"></div>
     </section>
